@@ -311,33 +311,21 @@ pre .k{color:#0B6BCB}pre .s{color:#00874A}pre .n{color:#B06A00}
 @container (max-width:520px){ .tp-item{grid-template-columns:auto minmax(0,1fr)} .tp-item .meta{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center} .tp-team .hd{flex-wrap:wrap} }
 
 /* ---------- responsive ---------- */
-.mtabs{display:none}
-/* laptops + iPad landscape: phone sticky on the side, consoles stacked */
-@media (max-width:1599px){
-  .stage{grid-template-columns:330px minmax(0,1fr);grid-template-areas:"kpi kpi" "cust plat" "cust bridge" "cust tel" "log log"}
-  .col[data-col=cust]{position:sticky;top:76px;align-self:start}
-  .bridge{margin-top:0}
-  .console{min-height:0}
-  .empty{min-height:220px}
-}
+/* tabs on every screen size: one view at a time */
+.stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"kpi" "view" "bridge" "log";max-width:1240px}
+.col[data-col=cust],.col[data-col=plat],.col[data-col=tel]{grid-area:view}
+.col{display:none}.col.mshow{display:block}
+.mtabs{display:flex;gap:8px;padding:14px 22px 0;position:sticky;top:59px;z-index:40;background:var(--bg);max-width:1240px;margin:0 auto}
+.mtabs button{flex:1;padding:11px;border-radius:12px;background:var(--card);color:var(--mut);border:1px solid var(--line);font-size:14px;font-weight:600;position:relative;transition:.2s}
+.mtabs button:hover{border-color:var(--g);color:var(--txt)}
+.mtabs button.on{color:#fff;background:var(--g);border-color:var(--g);font-weight:700}
+.mtabs button .badge{position:absolute;top:-5px;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--red);display:none;border:2px solid var(--bg)}
+.mtabs button .badge.show{display:block}
+.guide{max-width:calc(1240px - 44px)}
+.console{min-height:0}.detail{min-height:0}.conv{max-height:none}.empty{min-height:240px}
+.col[data-col=cust] .lbl{justify-content:center}
 @media (max-width:1300px){ .brand .ar{display:none} .step{padding:6px 10px;font-size:12px} }
-/* iPad portrait / small laptops: tabs, one screen at a time */
-@media (max-width:1099px){
-  .stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"kpi" "view" "bridge" "log"}
-  .col[data-col=cust],.col[data-col=plat],.col[data-col=tel]{grid-area:view}
-  .col[data-col=cust]{position:static}
-  .steps{display:none}
-  .mtabs{display:flex;gap:6px;padding:12px 22px 0;position:sticky;top:59px;z-index:40;background:var(--bg);max-width:1800px;margin:0 auto}
-  .mtabs button{flex:1;padding:10px;border-radius:10px;background:var(--card);color:var(--mut);border:1px solid var(--line);font-size:13px;position:relative}
-  .mtabs button.on{color:#fff;background:var(--g);border-color:var(--g);font-weight:700}
-  .mtabs button .badge{position:absolute;top:-5px;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--red);display:none}
-  .mtabs button .badge.show{display:block}
-  .col{display:none}.col.mshow{display:block}
-  .guide .sample{display:none}
-  .console{min-height:0}
-  .detail{min-height:0}
-  .conv{max-height:none}
-}
+@media (max-width:1099px){ .steps{display:none} .guide .sample{display:none} }
 /* phones */
 @media (max-width:759px){
   .kpis{grid-template-columns:repeat(2,1fr)}
@@ -561,7 +549,7 @@ function setStep(n){
   if(n===3||n===4)$('#telPanel').classList.add('focus');
   const map={1:'cust',2:'plat',3:'tel',4:'tel',5:'cust'};
   badge(map[n]);
-  if(innerWidth>=1100&&innerWidth<1600&&(n===2||n===3)){
+  if(false){
     const el=$(n===2?'#platPanel':'#telPanel');const r=el.getBoundingClientRect();
     if(r.top<70||r.top>innerHeight*0.6)scrollTo({top:scrollY+r.top-140,behavior:'smooth'});
   }

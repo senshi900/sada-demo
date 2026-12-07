@@ -58,43 +58,48 @@ button{font-family:inherit;cursor:pointer;border:0}
 .ph .sub{color:var(--mut2);font-size:12px}
 .ph .right{margin-inline-start:auto;display:flex;gap:6px;align-items:center}
 /* phone */
-.phone{width:310px;margin:0 auto;border-radius:38px;background:#000;padding:10px;border:1px solid #2a2f2c;box-shadow:0 20px 50px rgba(0,0,0,.18)}
-.screen{border-radius:30px;background:#F4F7F5;color:#0B1A12;height:600px;overflow:hidden;overflow:clip;display:flex;flex-direction:column;position:relative}
-.notch{height:26px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:11px;font-weight:700;color:#0B1A12}
-.notch .island{width:86px;height:22px;background:#000;border-radius:20px}
-.apphead{padding:8px 16px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #E1E8E3}
-.apphead .logo{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#7B5CFF,#5A3CE0);display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
-.apphead b{font-size:14px}
-.apphead small{display:block;color:#6B7D72;font-size:11px;line-height:1.2}
-.chat{flex:1;overflow-y:auto;padding:12px 12px 4px;display:flex;flex-direction:column;gap:8px}
-.msg{max-width:84%;padding:8px 11px;border-radius:14px;font-size:12.5px;line-height:1.55;animation:pop .3s ease}
-.msg.me{align-self:flex-start;background:#7B5CFF;color:#fff;border-bottom-right-radius:4px}
-.msg.bot{align-self:flex-end;background:#fff;border:1px solid #E1E8E3;border-bottom-left-radius:4px}
-.msg small{display:block;opacity:.6;font-size:10px;margin-top:2px}
+.phone{width:320px;margin:0 auto;border-radius:46px;background:#141414;padding:9px;border:2px solid #2B2B2E;box-shadow:0 24px 60px rgba(10,10,10,.22)}
+.screen{border-radius:38px;background:#F1EFFA;color:#151229;height:620px;overflow:hidden;overflow:clip;display:flex;flex-direction:column;position:relative}
+.phead{background:linear-gradient(160deg,#4A2FC4 0%,#6A4BE8 55%,#7D5EF5 100%);color:#fff;padding:0 18px 16px}
+.notch{direction:ltr;height:40px;display:flex;justify-content:space-between;align-items:center;padding:4px 10px 0;font-size:13px;font-weight:700;color:#fff}
+.notch .island{width:92px;height:26px;background:#000;border-radius:20px;margin-top:2px}
+.notch .sig{color:#fff;font-size:11px}
+.apphead{display:flex;align-items:center;gap:10px;padding-top:8px}
+.apphead .ic{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
+.apphead b{font-size:16px;font-weight:800;display:block;line-height:1.3}
+.apphead small{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.8);font-size:11.5px}
+.apphead small i{width:7px;height:7px;border-radius:50%;background:#3BE58C;display:inline-block}
+.apphead .back{margin-inline-end:-4px;display:grid;place-items:center;color:#fff;opacity:.95}
+.chat{flex:1;overflow-y:auto;scrollbar-width:none;padding:14px 14px 6px;display:flex;flex-direction:column;gap:9px}
+.chat::-webkit-scrollbar{display:none}
+.day{align-self:center;color:#7A7690;font-size:11.5px;font-weight:700;margin:2px 0 4px}
+.msg{max-width:82%;padding:9px 14px;border-radius:18px;font-size:13px;line-height:1.6;animation:pop .3s ease}
+.msg.me{align-self:flex-start;background:#4A2FC4;color:#fff}
+.msg.bot{align-self:flex-end;background:#fff;color:#151229}
+.msg small{display:none}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.quick{display:flex;flex-wrap:wrap;gap:6px;padding:6px 12px 10px}
-.quick button{background:#fff;border:1px solid #7B5CFF;color:#5A3CE0;border-radius:999px;padding:6px 11px;font-size:12px}
-.quick button:hover{background:#7B5CFF;color:#fff}
-.composer{display:flex;gap:6px;padding:8px 10px 14px;border-top:1px solid #E1E8E3;background:#fff}
-.composer input{flex:1;border:1px solid #E1E8E3;border-radius:999px;padding:8px 12px;font-family:inherit;font-size:12.5px;outline:0}
-.composer button{background:#7B5CFF;color:#fff;border-radius:50%;width:34px;height:34px}
-/* complaint card on phone */
-.ccard{background:#fff;border:1px solid #E1E8E3;border-radius:14px;padding:11px 12px;align-self:stretch;animation:pop .35s ease}
-.ccard .t{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700}
-.ccard .id{font-size:10.5px;color:#6B7D72;font-weight:500}
-.track{margin-top:10px;display:flex;flex-direction:column;gap:0}
-.tr{display:flex;gap:9px;align-items:flex-start;font-size:11.5px;color:#93A39A;position:relative;padding-bottom:9px}
-.tr:not(:last-child)::after{content:"";position:absolute;right:6px;top:15px;bottom:0;width:2px;background:#E1E8E3}
-.tr .b{width:14px;height:14px;border-radius:50%;border:2px solid #CBD6CF;background:#fff;flex:none;margin-top:3px;z-index:1}
-.tr.done{color:#0B1A12}.tr.done .b{background:#03C96C;border-color:#03C96C}
-.tr.done:not(:last-child)::after{background:#03C96C}
-.tr.cur{color:#0B1A12;font-weight:700}.tr.cur .b{border-color:#7B5CFF;background:#fff;box-shadow:0 0 0 3px rgba(123,92,255,.2)}
-.tr small{display:block;color:#93A39A;font-weight:400;font-size:10.5px}
-.powered{font-size:9.5px;color:#93A39A;text-align:center;margin-top:4px}
-.powered b{color:#03C96C}
-.toast{position:absolute;top:34px;left:10px;right:10px;background:rgba(255,255,255,.97);border-radius:16px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:flex;gap:10px;align-items:center;transform:translateY(-140%);transition:.45s cubic-bezier(.2,.9,.3,1.2);z-index:5;font-size:12px}
-.toast.show{transform:none}
-.toast .ic{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#7B5CFF,#5A3CE0);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 10px;background:#F1EFFA}
+.quick button{background:#fff;border:1px solid #D9D2F7;color:#4A2FC4;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600}
+.quick button:hover{background:#4A2FC4;color:#fff;border-color:#4A2FC4}
+.composer{display:flex;gap:10px;align-items:center;padding:10px 14px 18px;background:#fff}
+.composer input{flex:1;border:0;background:#F1F0F6;border-radius:999px;padding:11px 16px;font-family:inherit;font-size:13px;outline:0;color:#151229}
+.composer input::placeholder{color:#8C88A0}
+.composer button{background:#4A2FC4;color:#fff;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;flex:none}
+/* complaint status card on phone */
+.ccard{background:#fff;border:1.5px solid #E3DEF7;border-radius:18px;padding:14px 16px;align-self:stretch;animation:pop .35s ease}
+.ccard .t{font-size:15px;font-weight:800;margin-bottom:10px;color:#151229}
+.ccard .row{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;padding:6px 0;color:#151229}
+.ccard .row .b{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center}
+.ccard .row.done .b{background:#12A150;color:#fff}
+.ccard .row.cur{color:#4A2FC4}
+.ccard .row.cur .b{background:#E4DEFA}
+.ccard .row.cur .b::after{content:"";width:10px;height:10px;border-radius:50%;background:#4A2FC4}
+.ccard .row small{display:block;color:#7A7690;font-weight:500;font-size:11.5px}
+.powered{font-size:10px;color:#9A96AE;margin-top:6px}
+.powered b{color:#12A150}
+.toast{position:absolute;top:34px;left:10px;right:10px;background:rgba(255,255,255,.97);border-radius:16px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:flex;gap:10px;align-items:center;transform:translateY(-160%);opacity:0;visibility:hidden;transition:.45s cubic-bezier(.2,.9,.3,1.2);z-index:5;font-size:12px}
+.toast.show{transform:none;opacity:1;visibility:visible}
+.toast .ic{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#4A2FC4,#7D5EF5);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
 .toast small{display:block;color:#6B7D72;font-size:10.5px}
 /* consoles */
 .console{display:grid;grid-template-columns:1fr;min-height:600px;align-content:start}
@@ -197,7 +202,7 @@ pre .k{color:#0B6BCB}pre .s{color:#00874A}pre .n{color:#B06A00}
 .celebrate .row{display:flex;gap:10px;justify-content:center;margin-bottom:18px;flex-wrap:wrap}
 .celebrate .row div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:12px;color:var(--mut)}
 .celebrate .row b{display:block;color:var(--g);font-size:18px}
-.sig{display:inline-flex;align-items:flex-end;gap:2px}.sig i{display:inline-block;width:3px;background:#0B1A12;border-radius:1px}.sig i:nth-child(1){height:5px}.sig i:nth-child(2){height:7px}.sig i:nth-child(3){height:9px}
+.sig{display:inline-flex;align-items:flex-end;gap:2px}.sig i{display:inline-block;width:3px;background:currentColor;border-radius:1px}.sig i:nth-child(1){height:5px}.sig i:nth-child(2){height:7px}.sig i:nth-child(3){height:9px}
 .trow .ch{color:var(--mut)}.empty .big{opacity:.45;color:var(--mut)}.cm .src svg{flex:none}
 
 
@@ -373,12 +378,14 @@ pre .k{color:#0B6BCB}pre .s{color:#00874A}pre .n{color:#B06A00}
     <div class="lbl">جوال العميل <span class="tag">تطبيق المنصة المعتاد</span></div>
     <div class="phone" id="phonePanel">
       <div class="screen">
-        <div class="toast" id="toast"><div class="ic">ب</div><div><b id="toastT"></b><small id="toastS"></small></div></div>
-        <div class="notch"><span class="en">9:41</span><span class="island"></span><span class="en sig">5G <i></i><i></i><i></i></span></div>
-        <div class="apphead"><div class="logo">ب</div><div><b>باقاتي</b><small>الدعم · متصل</small></div></div>
+        <div class="toast" id="toast"><div class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-4 3v-3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></div><div><b id="toastT"></b><small id="toastS"></small></div></div>
+        <div class="phead">
+          <div class="notch"><span class="en">9:41</span><span class="island"></span><span class="en sig">5G <i></i><i></i><i></i></span></div>
+          <div class="apphead"><span class="back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-4 3v-3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></span><div><b>خدمة العملاء</b><small><i></i>متصل الحين</small></div></div>
+        </div>
         <div class="chat" id="chat"></div>
         <div class="quick" id="quick"></div>
-        <div class="composer"><input id="cin" placeholder="اكتب رسالتك…"><button id="csend" aria-label="إرسال"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div>
+        <div class="composer"><input id="cin" placeholder="اكتب رسالتك..."><button id="csend" aria-label="إرسال"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M20 4L3.5 11l6.5 2.5L12.5 20z" transform="scale(-1,1) translate(-24,0)"/></svg></button></div>
       </div>
     </div>
   </section>
@@ -534,17 +541,17 @@ function quick(opts){
   opts.forEach(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>custSend(o);q.appendChild(b)});
 }
 async function initPhone(){
-  chat.innerHTML='';
-  await msg('هلا، أنا مساعد باقاتي. كيف أقدر أساعدك؟','bot',200);
-  quick(['اشتريت باقة ٥جي وما تفعّلت','عندي مشكلة في الفاتورة','أبي أغيّر باقتي']);
+  chat.innerHTML='<div class="day">اليوم</div>';
+  quick(['اشتريت باقة 5G أمس، وللحين ما تفعّلت!','عندي مشكلة في الفاتورة','أبي أغيّر باقتي']);
 }
 async function custSend(t){
   t=(t||$('#cin').value).trim(); if(!t)return; $('#cin').value='';
-  await msg(t,'me');
   $('#quick').innerHTML='';
+  if(t.startsWith('اشتريت باقة 5G أمس')){await msg('اشتريت باقة 5G أمس','me');await msg('وللحين ما تفعّلت!','me',450)}
+  else await msg(t,'me');
   if(!S.complained){
     S.complained=true;
-    await msg('آسفين على الإزعاج. جرّبنا نعيد تفعيل الباقة من عندنا وما زبطت. فتحت لك بلاغ وبنتابعه لك هنا، ما تحتاج تعيد الشرح لأحد.','bot',700);
+    await msg('حيّاك، وصلتنا شكواك وبنتابعها لك','bot',700);
     await new Promise(r=>setTimeout(r,500));
     renderCard();
     log('العميل','اشتكى مرة وحدة عبر تطبيق باقاتي (واتساب + مكالمة سابقة)');
@@ -563,16 +570,14 @@ function stageLabel(){return ['استلمنا بلاغك','حوّلناه لشر
 function renderCard(){
   let c=$('#ccard');
   if(!c){c=document.createElement('div');c.className='ccard';c.id='ccard';chat.appendChild(c)}
-  const i=stageIdx();
-  const rows=[
-    ['استلمنا بلاغك','باقاتي'],
-    ['حوّلناه لشركة الاتصالات',S.transferred?'فريق التفعيل · اتصالات المدى':''],
-    ['قيد المعالجة',S.tAccepted?`المتوقع خلال ${fmtLeft(S.slaLeft)}`:''],
-    ['انحلت',S.resolved?S.note:''],
-  ];
-  c.innerHTML=`<div class="t"><span>بلاغ تفعيل باقة</span><span class="id en">${S.sadaId}</span></div>
-  <div class="track">${rows.map((r,k)=>`<div class="tr ${k<i||(k===i&&S.resolved)?'done':k===i?'cur':''}"><span class="b"></span><div>${r[0]}${r[1]?`<small>${r[1]}</small>`:''}</div></div>`).join('')}</div>
-  <div class="powered">المتابعة عبر <b>صدى</b></div>`;
+  const days=Math.max(1,Math.ceil(S.slaLeft/1440)), when=days===1?'خلال يوم':days===2?'خلال يومين':`خلال ${days} أيام`;
+  const ok='<span class="b"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>', cur='<span class="b"></span>';
+  let rows;
+  if(S.resolved) rows=[['done','وصلت لشركة الاتصالات'],['done','انحلت',S.note]];
+  else if(S.tAccepted) rows=[['done','وصلت لشركة الاتصالات'],['cur',`عند فريق التفعيل · ${when}`]];
+  else if(S.transferred) rows=[['done','وصلت لشركة الاتصالات'],['cur','بانتظار فريق التفعيل']];
+  else rows=[['done','وصلتنا شكواك'],['cur','نجهّزها لشركة الاتصالات']];
+  c.innerHTML=`<div class="t">وين وصلت شكواك؟</div>${rows.map(r=>`<div class="row ${r[0]}">${r[0]==='done'?ok:cur}<div>${r[1]}${r[2]?`<small>${r[2]}</small>`:''}</div></div>`).join('')}`;
   chat.scrollTop=chat.scrollHeight;
 }
 function toast(t,s){
@@ -776,7 +781,7 @@ function resolve(){
   renderTel();renderPlat();
   setTimeout(()=>{
     renderCard();toast('باقاتي · انحلت',S.note);
-    msg('بلاغك انحل: '+S.note+'<br>هل انحلت المشكلة عندك؟','bot',300).then(()=>quick(['إيه اشتغلت، شكرًا']));
+    msg('انحلت شكواك. هل اشتغلت الباقة عندك؟','bot',300).then(()=>quick(['إيه اشتغلت، شكرًا']));
     setStep(5);renderKpis();
     $('#c3').textContent=fmtLeft(S.slaLeft);
     setTimeout(()=>$('#celebrate').classList.add('show'),2600);
@@ -796,6 +801,7 @@ function slaHtml(){
 function tick(full){
   $$('.sla').forEach(e=>e.outerHTML=slaHtml());
   const ts=$('.tp-sla');if(ts&&!full){ts.outerHTML=telSlaHtml();bindFF()}
+  if(S.tAccepted&&!S.resolved&&$('#ccard'))renderCard();
   renderKpis();
   if(full){renderTel();renderPlat()}
 }

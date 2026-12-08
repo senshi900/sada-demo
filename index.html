@@ -410,10 +410,6 @@ pre.code .k{color:#8FD3FF}pre.code .s{color:var(--mint)}pre.code .n{color:#FFCB6
       <button data-p="log"><i data-i="route"></i><span class="lbl">مسار الحالة</span><span class="dot"></span></button>
       <button data-p="api"><i data-i="code"></i><span class="lbl">الربط والـ API</span><span class="dot"></span></button>
     </nav>
-    <div class="side-foot">
-      <button class="tour-open" id="tourOpen"><i data-i="flag"></i><span class="lbl">الجولة السريعة</span></button>
-      <div class="note">صدى ما يستقبل الشكاوى بداله. يربط نظام المنصة بنظام شركة الاتصالات، والعميل يبقى في تطبيقه المعتاد.</div>
-    </div>
   </aside>
 
   <main class="main" id="main"></main>
@@ -879,8 +875,7 @@ function tourUpdate(){
   $$('#tourBox li button').forEach(el=>el.onclick=()=>{const x=TOUR[+el.dataset.i];const prevDone=TOUR.slice(0,+el.dataset.i).every(y=>y.done());if(!prevDone&&!x.done()){toast('كمّل الخطوة اللي قبلها أول');return}x.go();b.hidden=true});
 }
 $('#tourPill').onclick=()=>{const next=TOUR.find(x=>!x.done());if(!next){reset();return}if($('#tourBox').hidden){$('#tourBox').hidden=false}else{next.go();$('#tourBox').hidden=true}};
-$('#tourOpen').onclick=e=>{e.stopPropagation();$('#tourBox').hidden=false};
-document.addEventListener('click',e=>{if(!e.target.closest('#tour')&&!e.target.closest('#tourOpen'))$('#tourBox').hidden=true});
+document.addEventListener('click',e=>{if(!e.target.closest('#tour'))$('#tourBox').hidden=true});
 
 /* ================= reset ================= */
 function reset(){
